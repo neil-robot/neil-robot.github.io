@@ -1,0 +1,54 @@
+# Checks the site on every push to main, and publishes site/ to GitHub Pages once it is finished.
+# - A rule break (a blocked term, "LEGO" in a title, heading or file name) fails the run.
+# - An unfinished site (TBC markers, missing media, no waitlist endpoint) publishes nothing,
+#   but the run still passes; the "Check that the site is finished" step lists what is left.
+# Needs: Settings > Pages > Source: GitHub Actions, and the repository secret
+# SITE_BLOCKED_TERMS (see scripts/check_site.py).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      finished: ${{ steps.finished.outcome == 'success' }}
+    env:
+      SITE_BLOCKED_TERMS: ${{ secrets.SITE_BLOCKED_TERMS }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the rules
+        run: python3 scripts/check_site.py
+      - name: Check that the site is finished
+        id: finished
+        continue-on-error: true
+        run: python3 scripts/check_site.py --strict
+      - if: steps.finished.outcome == 'success'
+        uses: actions/configure-pages@v6
+      - if: steps.finished.outcome == 'success'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.finished == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

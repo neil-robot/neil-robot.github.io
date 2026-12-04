@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neil social card</title>
+<!-- The picture that links to the site show on social media: site/media/og-image.jpg. README.md, "The media", says how to make it. -->
+<style>
+  @font-face { font-family: "Barlow"; src: url("../site/assets/fonts/barlow-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Barlow"; src: url("../site/assets/fonts/barlow-600.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Barlow Condensed"; src: url("../site/assets/fonts/barlow-condensed-800.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Atkinson Hyperlegible Mono"; src: url("../site/assets/fonts/atkinson-mono-latin.woff2") format("woff2"); font-weight: 200 800; }
+
+  :root {
+    --night: #0f1d2e; --night-2: #1b2c42; --night-rule: #2b3e57;
+    --on-night: #ffffff; --on-night-2: #b6c3d3; --yellow: #ffc61a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--night); }
+  body {
+    display: grid;
+    grid-template-columns: 488px 536px;
+    column-gap: 48px;
+    padding: 56px 64px 52px 64px;
+    font-family: "Barlow", sans-serif;
+    color: var(--on-night);
+  }
+  .text { display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand svg { width: 44px; height: 44px; }
+  .brand span { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 38px; line-height: 1; }
+  h1 {
+    margin-top: 44px;
+    font-family: "Barlow Condensed", sans-serif; font-weight: 800;
+    font-size: 112px; line-height: 0.92; letter-spacing: -0.5px; text-transform: uppercase;
+  }
+  p.lede { margin-top: 26px; font-size: 27px; line-height: 1.38; color: var(--on-night-2); }
+  .url { margin-top: auto; font-family: "Atkinson Hyperlegible Mono", monospace; font-size: 22px; color: var(--on-night-2); }
+
+  .visual { display: grid; grid-template-rows: auto 1fr; gap: 14px; }
+  .parts { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; border: 1px solid var(--night-rule); border-radius: 6px; background: var(--night-2); }
+  .parts li { list-style: none; padding: 12px 14px; border-left: 1px solid var(--night-rule); white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.2; }
+  .parts li:first-child { border-left: 0; }
+  .parts b { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 30px; line-height: 1; color: var(--yellow); }
+  .panel { background: #ffffff; border-radius: 8px; display: grid; place-items: center; overflow: hidden; }
+  .panel img { width: 96%; height: auto; display: block; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ffc61a"/><circle cx="11" cy="16" r="4.4" fill="#0f1d2e"/><circle cx="21" cy="16" r="4.4" fill="#0f1d2e"/></svg>
+      <span>Neil</span>
+    </div>
+    <h1>Physical<br>AI kit</h1>
+    <p class="lede">An open-source robot. An LLM agent drives it through MCP, and a VLA learns tasks from your demonstrations.</p>
+    <p class="url">neil-robot.github.io</p>
+  </div>
+  <div class="visual">
+    <ul class="parts">
+      <li><b>1x</b>Raspberry Pi 4</li>
+      <li><b>1x</b>Build HAT</li>
+      <li><b>4x</b>motors</li>
+      <li><b>2x</b>cameras</li>
+    </ul>
+    <div class="panel"><img src="../site/media/neil-render.png" alt=""></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neil Robot</title>
+<meta name="description" content="Neil is an open-source robot built with LEGO® SPIKE™ Prime elements and a Raspberry Pi. An LLM agent drives it through MCP, and a VLA learns tasks from your demonstrations.">
+<link rel="canonical" href="https://neil-robot.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neil Robot">
+<meta property="og:title" content="Neil Robot">
+<meta property="og:description" content="Physical AI kit. An open-source robot that an LLM agent drives through MCP, and that a VLA teaches itself from your demonstrations.">
+<meta property="og:url" content="https://neil-robot.github.io/">
+<meta property="og:image" content="https://neil-robot.github.io/media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neil, a small robot with two wheels, an arm and a gripper">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1d2e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09121c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/contact.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/model.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect class="logo-bg" width="32" height="32" rx="8"/><circle class="logo-eye" cx="11" cy="16" r="4.4"/><circle class="logo-eye" cx="21" cy="16" r="4.4"/></svg>
+      <span>Neil</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#build">Build</a></li>
+        <li><a href="#research">Research</a></li>
+        <li class="nav__keep"><a href="#educators">Educators</a></li>
+        <li class="nav__keep nav__gh"><a href="https://github.com/neil-robot">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-title">Physical AI kit</h1>
+        <p class="lede">Neil is an open-source robot built with LEGO® SPIKE™ Prime elements, a Raspberry Pi and a Build HAT. Tell it what to do through an LLM agent, or show it a task with a gamepad and let a vision-language-action model learn it.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#build">Build one</a>
+          <a class="btn" href="#demos">See it work</a>
+        </div>
+        <p class="hero__aside small">Teaching robotics or AI? <a href="#educators">Join the course waitlist</a>.</p>
+      </div>
+
+      <div class="hero__media">
+        <ul class="parts" aria-label="What Neil is made of">
+          <li><span class="qty">1x</span> Raspberry Pi 4</li>
+          <li><span class="qty">1x</span> Build HAT</li>
+          <li><span class="qty">4x</span> motors</li>
+          <li><span class="qty">2x</span> cameras</li>
+        </ul>
+        <figure class="clip">
+          <div class="media" data-sound="off">
+            <div class="ph" aria-hidden="true"><div class="ph__card">
+              <p class="ph__title">Video: the parts fall, become the real Neil, and Neil dances</p>
+              <p class="ph__file">media/hero.mp4 + media/hero.jpg</p>
+              <p class="ph__spec">16:9, about 12 s, loops, up to 3 MB</p>
+            </div></div>
+            <video src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline preload="metadata"></video>
+            <button class="media__sound" type="button" aria-pressed="false" hidden>Sound on</button>
+            <button class="media__toggle" type="button" aria-label="Play video">
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .6.7 1 1.2.7l8.6-5.4c.5-.3.5-1.1 0-1.4L5.2 1.9C4.7 1.6 4 2 4 2.6z"/></svg>
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>
+            </button>
+          </div>
+          <figcaption class="sr-only">Neil's parts fall into place and turn into the real robot, which then dances.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sheet" id="meet" aria-labelledby="meet-title">
+    <div class="wrap meet">
+      <figure class="clip">
+        <div class="media" style="--ratio: 4 / 5">
+          <div class="ph" aria-hidden="true"><div class="ph__card">
+            <p class="ph__title">Photo: Neil, from above</p>
+            <p class="ph__file">media/neil-photo.jpg</p>
+            <p class="ph__spec">4:5 portrait, 1600 px tall, up to 400 KB</p>
+          </div></div>
+          <img src="media/neil-photo.jpg" alt="Neil seen from above: two wheels, a two-finger gripper at the front, and a Raspberry Pi on a yellow frame" loading="lazy" width="1280" height="1600">
+        </div>
+      </figure>
+
+      <div class="meet__text">
+        <h2 id="meet-title">Meet Neil</h2>
+        <p>Neil drives on two wheels, lifts with an arm, grips with two fingers and sees through two cameras. The robot carries no GPU. A Raspberry Pi runs the motors and cameras, and the AI runs on a laptop or a server.</p>
+        <dl class="specs">
+          <div><dt>Motors</dt><dd>Four angular motors: left wheel (port A), right wheel (B), gripper (C) and arm (D).</dd></div>
+          <div><dt>Cameras</dt><dd>A Raspberry Pi Camera on the robot, facing forward, and a phone above the table, looking down.</dd></div>
+          <div><dt>On board</dt><dd>A Raspberry Pi 4 with a Build HAT, which drives the motors and reads the camera. No soldering.</dd></div>
+          <div><dt>The AI</dt><dd>Runs on your laptop or a GPU server, and reaches the robot over Wi-Fi.</dd></div>
+          <div><dt>Cost</dt><dd>About $220 on top of a SPIKE™ Prime set, or about $620 with a used set.</dd></div>
+          <div><dt>Build time</dt><dd>20 to 30 minutes</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="demos" aria-labelledby="demos-title">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 id="demos-title">Tell it, or show it</h2>
+        <p>Neil runs two kinds of AI on the same hardware. Below, both of them lift a cup.</p>
+      </header>
+
+      <div class="ways">
+        <article class="way way--mcp" aria-labelledby="mcp-title">
+          <div class="way__head">
+            <p class="way__label">Tell it</p>
+            <h3 id="mcp-title">An LLM agent drives Neil through MCP</h3>
+            <p>Type a task in plain words. An agent such as Claude Code turns it into calls to about 20 robot tools: drive, find an object, move the arm, open the gripper, look through either camera. After each move, a vision model compares the camera footage with what the agent expected, so the agent sees when a step fails and tries again.</p>
+          </div>
+
+          <figure class="clip">
+            <div class="media">
+              <div class="ph" aria-hidden="true"><div class="ph__card">
+                <p class="ph__title">Video: the LLM agent lifts a cup</p>
+                <p class="ph__file">media/mcp-cup-lifting.mp4 + .jpg</p>
+                <p class="ph__spec">16:9, 10 to 20 s, no sound, up to 3 MB</p>
+              </div></div>
+              <video src="media/mcp-cup-lifting.mp4" poster="media/mcp-cup-lifting.jpg" muted loop playsinline preload="none"></video>
+              <button class="media__toggle" type="button" aria-label="Play video">
+                <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .6.7 1 1.2.7l8.6-5.4c.5-.3.5-1.1 0-1.4L5.2 1.9C4.7 1.6 4 2 4 2.6z"/></svg>
+                <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>
+              </button>
+            </div>
+            <figcaption><strong>Move ball and cup.</strong> The agent starts at location A, navigates to a ball at location B, picks it up, drops it back at B in a paper cup, then picks up the cup with the ball and brings them back to location A. Sped up eight times.</figcaption>
+          </figure>
+
+          <div class="way__extra">
+            <div>
+              <p class="small">A few of Neil's MCP tools</p>
+              <ul class="chips">
+                <li><code>navigate_to</code></li>
+                <li><code>locate_object</code></li>
+                <li><code>lower_arm</code></li>
+                <li><code>control_gripper</code></li>
+                <li><code>lift_arm</code></li>
+                <li><code>click_button</code></li>
+                <li><code>get_front_camera_image</code></li>
+                <li><code>capture_external_video_clip</code></li>
+              </ul>
+            </div>
+            <p><a class="textlink" href="https://github.com/neil-robot/neil-mcp">neil-mcp on GitHub</a></p>
+          </div>
+        </article>
+
+        <article class="way way--vla" aria-labelledby="vla-title">
+          <div class="way__head">
+            <p class="way__label">Show it</p>
+            <h3 id="vla-title">A VLA learns the task from your demonstrations</h3>
+            <p>Drive Neil through a task with a gamepad, a few dozen times. LeRobot turns the recordings into a dataset, and SmolVLA, a small vision-language-action model, learns the task from it. The trained model then drives all four motors from what the two cameras see, with no code written for the task.</p>
+          </div>
+
+          <figure class="clip">
+            <div class="media">
+              <div class="ph" aria-hidden="true"><div class="ph__card">
+                <p class="ph__title">Video: the VLA lifts a cup</p>
+                <p class="ph__file">media/vla-cup-lifting.mp4 + .jpg</p>
+                <p class="ph__spec">16:9, 10 to 20 s, no sound, up to 3 MB</p>
+              </div></div>
+              <video src="media/vla-cup-lifting.mp4" poster="media/vla-cup-lifting.jpg" muted loop playsinline preload="none"></video>
+              <button class="media__toggle" type="button" aria-label="Play video">
+                <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .6.7 1 1.2.7l8.6-5.4c.5-.3.5-1.1 0-1.4L5.2 1.9C4.7 1.6 4 2 4 2.6z"/></svg>
+                <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>
+              </button>
+            </div>
+            <figcaption><strong>Lifting a cup.</strong> SmolVLA drives the wheels, the arm and the gripper from the two camera views.</figcaption>
+          </figure>
+
+          <div class="way__extra">
+            <ol class="steps">
+              <li><b>Drive</b><span>Do the task with a gamepad, about 50 times.</span></li>
+              <li><b>Record</b><span>Each run saves both cameras and all four motors, ten times a second.</span></li>
+              <li><b>Train</b><span>Fine-tune SmolVLA on the recordings with LeRobot: under an hour on one A100 GPU.</span></li>
+              <li><b>Run</b><span>The model drives Neil on its own, in real time.</span></li>
+            </ol>
+            <p>Our published cup model learned from 46 demonstrations, 4,989 frames in all.</p>
+            <p><a class="textlink" href="https://github.com/neil-robot/neil-vla">neil-vla on GitHub</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sheet" id="build" aria-labelledby="build-title">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 id="build-title">Build one</h2>
+        <p>Neil uses the parts of one SPIKE™ Prime set, two extra motors, a Raspberry Pi with a Build HAT, and a camera. The parts list and the wiring are ready.</p>
+      </header>
+
+      <div class="build">
+        <figure class="clip build__video">
+          <div class="media">
+            <div class="ph" aria-hidden="true"><div class="ph__card">
+              <p class="ph__title">Video: the whole build, fast</p>
+              <p class="ph__file">media/assembly.mp4 + .jpg</p>
+              <p class="ph__spec">16:9, about 10 s, no sound, up to 3 MB</p>
+            </div></div>
+            <video src="media/assembly.mp4" poster="media/assembly.jpg" muted loop playsinline preload="none"></video>
+            <button class="media__toggle" type="button" aria-label="Play video">
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .6.7 1 1.2.7l8.6-5.4c.5-.3.5-1.1 0-1.4L5.2 1.9C4.7 1.6 4 2 4 2.6z"/></svg>
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>
+            </button>
+          </div>
+          <figcaption><strong>The build, sped up.</strong> It takes 20 to 30 minutes in real time.</figcaption>
+        </figure>
+
+        <div class="callout build__parts">
+          <h3>Parts</h3>
+          <ul class="bom">
+            <li><span class="qty">1x</span><span>Raspberry Pi 4 Model B</span></li>
+            <li><span class="qty">1x</span><span>Argon NEO case for the Pi 4, used without its lid so the Build HAT fits</span></li>
+            <li><span class="qty">1x</span><span>Raspberry Pi Build HAT</span></li>
+            <li><span class="qty">1x</span><span>Build HAT power supply, 8 V and 48 W. The motors can't run from USB power.</span></li>
+            <li><span class="qty">1x</span><span>SPIKE™ Prime set (45678), for the frame, the wheels and two of the motors. Its hub isn't used. LEGO has retired it, so buy it used.</span></li>
+            <li><span class="qty">2x</span><span>LEGO® Technic™ Large Angular Motor (45602)</span></li>
+            <li><span class="qty">1x</span><span>Raspberry Pi Camera Module v1 (OV5647)</span></li>
+            <li><span class="qty">1x</span><span>Phone on a stand above the table, with an app that streams MJPEG</span></li>
+            <li><span class="qty">1x</span><span>USB gamepad, to record demonstrations for the VLA</span></li>
+          </ul>
+          <p class="bom__cost"><strong>About $620 in all</strong>, without the phone, in US prices from November 2026. Most of it is the SPIKE Prime set, bought used.</p>
+          <p class="small">The full list, with prices and links, is in the <a href="https://github.com/neil-robot/neil-mcp#bill-of-materials">neil-mcp README</a>.</p>
+        </div>
+
+        <figure class="clip build__render">
+          <div class="media media--contain model" style="--ratio: 4 / 3" data-model="media/neil-model.glb">
+            <div class="ph" aria-hidden="true"><div class="ph__card">
+              <p class="ph__title">Render: Neil in BrickLink Studio</p>
+              <p class="ph__file">media/neil-render.png</p>
+              <p class="ph__spec">4:3, transparent background, 1600 px wide, up to 500 KB</p>
+            </div></div>
+            <img src="media/neil-render.png" alt="Neil's digital model, seen from above and to the front left" loading="lazy" width="1600" height="1200">
+            <p class="model__hint" aria-hidden="true" hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.4A5.4 5.4 0 1 1 11.6 4"/><path d="M12.3 1.4v3.3H9"/></svg>
+              Drag to turn
+            </p>
+            <button class="media__toggle" type="button" aria-label="Stop turning" hidden>
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .6.7 1 1.2.7l8.6-5.4c.5-.3.5-1.1 0-1.4L5.2 1.9C4.7 1.6 4 2 4 2.6z"/></svg>
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>
+            </button>
+          </div>
+          <figcaption>Neil's digital model, made in BrickLink Studio. Its part shapes come from the <a href="https://library.ldraw.org">LDraw.org Parts Library</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and <a href="https://creativecommons.org/licenses/by/2.0/">2.0</a>.</figcaption>
+        </figure>
+
+        <div class="build__wiring">
+          <h3>Wiring</h3>
+          <ul class="ports" aria-label="Build HAT ports">
+            <li class="port"><span class="port__id">A</span><span>Left wheel</span></li>
+            <li class="port"><span class="port__id">B</span><span>Right wheel</span></li>
+            <li class="port"><span class="port__id">C</span><span>Gripper</span></li>
+            <li class="port"><span class="port__id">D</span><span>Arm</span></li>
+          </ul>
+          <p class="small">Plug the four motors into the Build HAT's ports like this. Another layout works too, if you set the ports in the settings.</p>
+          <figure class="build__diagram">
+            <a href="media/wiring.svg"><img src="media/wiring.svg" alt="Wiring, seen from above with the front at the top: the Build HAT sits on the Raspberry Pi 4, ports A and B on its back edge go to the left and right wheels, ports D and C on its right edge go to the arm and the gripper, the 8 V power supply plugs into the barrel jack at the front right corner, and the camera ribbon runs through the slot in the HAT to the Pi." loading="lazy" width="960" height="690"></a>
+            <figcaption class="small">Power the Pi off before you plug in the camera ribbon, and power it only through the HAT.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 id="research-title">Use Neil in research</h2>
+        <p>Neil puts an LLM agent and a VLA on the same low-cost robot. The code, the data and the trained models are public, so others can repeat your experiments on their own Neil.</p>
+      </header>
+
+      <div class="research">
+        <div>
+          <h3>Cite Neil</h3>
+          <div class="code">
+            <div class="code__bar">
+              <span>BibTeX</span>
+              <button class="copy" type="button" data-copy="bibtex">Copy BibTeX</button>
+            </div>
+<pre><code id="bibtex">@software{neil_robot_2026,
+  author    = {Navat, Michael and others},
+  title     = {Neil: an open-source robot for Physical AI},
+  year      = {2026},
+  version   = {v0.1.0},
+  url       = {https://github.com/neil-robot}
+}</code></pre>
+          </div>
+        </div>
+
+        <div>
+          <h3>Data and models</h3>
+          <ul>
+            <li><a href="https://huggingface.co/datasets/neil-robot/pick_cup_angle">pick_cup_angle</a>: 46 cup-lifting demonstrations in LeRobot format, from both cameras, with faces blurred.</li>
+            <li><a href="https://huggingface.co/neil-robot/smolvla_pick_cup_angle">smolvla_pick_cup_angle</a>: SmolVLA fine-tuned on them.</li>
+            <li><a href="https://huggingface.co/neil-robot/smolvla_green_cup_warm">smolvla_green_cup_warm</a>: SmolVLA for a green cup, trained at a Physical AI workshop.</li>
+            <li>Everything else is on <a href="https://huggingface.co/neil-robot">Hugging Face</a>.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Papers</h3>
+          <p>Papers about Neil will be listed here.</p>
+          <p>If you publish with Neil, <a href="https://github.com/neil-robot/neil-mcp/discussions">tell us in GitHub Discussions</a> and we'll add your paper.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sheet" id="educators" aria-labelledby="educators-title">
+    <div class="wrap edu">
+      <div class="edu__pitch">
+        <h2 id="educators-title">Teach Physical AI, one robot per team</h2>
+        <p>We're building a semester course around Neil for universities, colleges and high schools. Students drive a real robot, record their own demonstrations, train a vision-language-action model and measure how well it works, then connect an LLM agent to the robot's tools.</p>
+        <p>Teach the whole course, or add a few of its labs to a course you already teach. The course will come with:</p>
+        <ul class="edu__list">
+          <li>Hands-on labs</li>
+          <li>Autograders and rubrics</li>
+          <li>An instructor guide</li>
+          <li>Recorded data, for teams that are still waiting for a robot</li>
+        </ul>
+        <p><strong>About $6,200 for a class of 30.</strong> That's ten robots, one per team of three, at about $620 each. With your own SPIKE™ Prime sets, a robot costs about $220.</p>
+        <p>We plan the full course for fall 2027. Join the waitlist to see the syllabus first and help shape it.</p>
+      </div>
+
+      <div>
+        <form class="form" id="waitlist-form" aria-labelledby="form-title">
+          <h3 id="form-title">Join the educators' waitlist</h3>
+
+          <div class="field">
+            <label for="wl-email">Email</label>
+            <input type="email" id="wl-email" name="email" autocomplete="email" maxlength="254" required>
+          </div>
+
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="wl-consent" name="consent" value="yes" required> <span id="wl-consent-text">Email me about the course: the pilot, the syllabus and pricing, about once a month. I can unsubscribe at any time.</span></label>
+            <p class="small">How we handle your details: <a href="privacy.html">privacy notice</a>.</p>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="wl-website">Leave this empty</label>
+            <input type="text" id="wl-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p class="form__preview" hidden>Preview: this form isn't connected yet, so nothing you enter is sent.</p>
+
+          <div class="form__foot">
+            <button class="btn btn--primary" type="submit">Join the waitlist</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <form class="form" id="profile-form" tabindex="-1" aria-labelledby="profile-title" hidden>
+          <div class="form__head">
+            <h3 id="profile-title">You're on the waitlist</h3>
+            <p id="profile-sent"></p>
+          </div>
+          <p><strong>Help us shape the course.</strong> Tell us about your teaching. Every question is optional.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="wl-name">Name</label>
+              <input type="text" id="wl-name" name="name" autocomplete="name" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="wl-role">Role</label>
+              <select id="wl-role" name="role">
+                <option value="">Choose one</option>
+                <option>University or college faculty</option>
+                <option>High-school teacher</option>
+                <option>Teaching assistant or lab engineer</option>
+                <option>Club, camp or makerspace leader</option>
+                <option>Corporate trainer</option>
+                <option>Researcher</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="wl-institution">Institution</label>
+              <input type="text" id="wl-institution" name="institution" autocomplete="organization" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="wl-students">Students a year</label>
+              <select id="wl-students" name="students">
+                <option value="">Choose one</option>
+                <option>Fewer than 20</option>
+                <option>20 to 50</option>
+                <option>51 to 150</option>
+                <option>More than 150</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="wl-kits">SPIKE™ Prime kits</label>
+              <select id="wl-kits" name="spike_kits">
+                <option value="">Choose one</option>
+                <option>None</option>
+                <option>1 to 5</option>
+                <option>6 to 15</option>
+                <option>16 to 40</option>
+                <option>More than 40</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <fieldset class="field">
+              <legend>Also available</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" id="wl-has-pi" name="also_has" value="Raspberry Pi boards"> Raspberry Pi boards</label>
+                <label class="check"><input type="checkbox" id="wl-has-gpu" name="also_has" value="A GPU"> A GPU, local or in the cloud</label>
+                <label class="check"><input type="checkbox" id="wl-has-robots" name="also_has" value="Other robot kits"> Other robot kits</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="field">
+            <label for="wl-teach">What would you teach with Neil?</label>
+            <textarea id="wl-teach" name="teach" rows="3" maxlength="2000"></textarea>
+          </div>
+
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="wl-call" name="call_ok" value="yes"> I'm open to a 20-minute call about what I teach.</label>
+          </div>
+
+          <p class="form__preview" hidden>Preview: this form isn't connected yet, so nothing you enter is sent.</p>
+
+          <div class="form__foot">
+            <button class="btn btn--primary" type="submit">Send answers</button>
+            <button class="btn" type="button" data-skip>No thanks</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="form-done" id="form-done" tabindex="-1" hidden>
+          <h3 id="form-done-title">You're on the waitlist</h3>
+          <p id="form-done-text">Expect about one email a month: the pilot, the syllabus, and pricing once it's set.</p>
+        </div>
+
+        <div class="callout edu__talk">
+          <h3>Tell us what your course needs</h3>
+          <p>If you teach robotics or AI, we'd like to hear what your students already know, what your lab has, and what you'd want them to learn with Neil.</p>
+          <p>Write to <span data-contact>neil.robot.project at gmail dot com</span>.</p>
+        </div>
+      </div>
+
+      <div class="edu__faq">
+        <h3>Before you teach with Neil</h3>
+        <details>
+          <summary>What does a class need?</summary>
+          <div class="edu__answer">
+            <p>For each team: a robot, a laptop, and a phone on a stand above the table as the overhead camera. All three talk over Wi-Fi, so they must share one network. If your campus Wi-Fi keeps devices apart, give the lab its own router.</p>
+            <p>Training a VLA takes under an hour on one A100 GPU. The LLM agent runs in Claude Code and checks its moves with Google's Gemini, so it needs a Claude account and a Gemini API key.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Where does student data go?</summary>
+          <div class="edu__answer">
+            <p>Recordings stay on your own computers unless you upload them. While the LLM agent runs, it sends the task and camera images to Anthropic, and to Google for the vision checks. Recordings show anyone near the table, so blur faces before you share a dataset.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="community" aria-labelledby="community-title">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 id="community-title">Join in</h2>
+        <p>Neil is at version 0.1, so expect rough edges. Questions, issues, pull requests and photos of your build are all welcome.</p>
+      </header>
+      <ul class="links">
+        <li><a href="https://github.com/neil-robot/neil-mcp"><strong>neil-mcp</strong><span>The MCP server: the tools an LLM agent uses to drive Neil.</span></a></li>
+        <li><a href="https://github.com/neil-robot/neil-vla"><strong>neil-vla</strong><span>Teleoperation, recording, datasets, training and inference.</span></a></li>
+        <li><a href="https://github.com/neil-robot/neil-mcp/discussions"><strong>Discussions</strong><span>Ask questions, suggest ideas and show your build.</span></a></li>
+        <li><a href="https://huggingface.co/neil-robot"><strong>Hugging Face</strong><span>The datasets and the trained models.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="./">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect class="logo-bg" width="32" height="32" rx="8"/><circle class="logo-eye" cx="11" cy="16" r="4.4"/><circle class="logo-eye" cx="21" cy="16" r="4.4"/></svg>
+          <span>Neil</span>
+        </a>
+        <p>An open-source robot for Physical AI.</p>
+      </div>
+      <div>
+        <p>Made by Michael Navat, with the VLA path by Adam Vaughan, Omer Ramon, Qiqian Qiu and lina-dh. Neil started as a research robot at the Technion, and its models were trained on the Belinkov group's Athena cluster.</p>
+      </div>
+      <div>
+        <p>Code and models under Apache-2.0. Docs, data and this site's content under CC BY 4.0, except Neil's 3D model, which is all rights reserved.</p>
+        <p><a href="privacy.html">Privacy notice</a></p>
+      </div>
+    </div>
+    <p class="legal">LEGO®, SPIKE™ and Technic™ are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this project. Raspberry Pi is a trademark of Raspberry Pi Ltd, which does not sponsor or endorse this project.</p>
+  </div>
+</footer>
+</body>
+</html>

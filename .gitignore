@@ -1,0 +1,6 @@
+# Raw footage and exports stay out of the repo; only the encoded files in site/media/ go in.
+raw/
+*.mov
+*.mkv
+.DS_Store
+__pycache__/
