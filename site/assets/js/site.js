@@ -15,14 +15,26 @@
     return !reduce && !saveData;
   }
 
-  // A slot whose file is missing keeps showing its placeholder: the file it needs.
+  // A slot shows a spinner while it waits for its picture, and while its video should play but
+  // waits for data. The CSS shows it only after a moment, so a quick load never flashes it.
+  function setLoading(slot, on) {
+    slot.classList.toggle("is-loading", on && !slot.classList.contains("is-missing"));
+  }
+
+  // A slot whose file is missing shows its placeholder: the file it needs.
   function markMissing(slot) {
     slot.classList.add("is-missing");
+    slot.classList.remove("is-loading");
     slot.querySelectorAll("video, img").forEach(function (el) { el.hidden = true; });
   }
 
   function setupImage(slot, img) {
-    if (img.complete && img.naturalWidth === 0) markMissing(slot);
+    if (img.complete) {
+      if (img.naturalWidth === 0) markMissing(slot);
+      return;
+    }
+    setLoading(slot, true);
+    img.addEventListener("load", function () { setLoading(slot, false); });
     img.addEventListener("error", function () { markMissing(slot); });
   }
 
@@ -30,6 +42,7 @@
     var toggle = slot.querySelector(".media__toggle");
     var sound = slot.querySelector(".media__sound");
     var pausedByUser = false;
+    var pictured = !video.getAttribute("poster");  // whether its poster, or a frame, is on screen
 
     function play() {
       if (slot.classList.contains("is-missing")) return;
@@ -41,15 +54,19 @@
       var playing = !video.paused && !video.ended;
       slot.classList.toggle("is-playing", playing);
       if (toggle) toggle.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+      setLoading(slot, !pictured || (playing && video.readyState < video.HAVE_FUTURE_DATA));
     }
 
     video.addEventListener("play", sync);
     video.addEventListener("pause", sync);
+    video.addEventListener("waiting", sync);
+    video.addEventListener("playing", function () { pictured = true; sync(); });
     video.addEventListener("error", function () { markMissing(slot); });
 
     // The poster tells early whether the media exists, before any video is fetched.
     if (video.getAttribute("poster")) {
       var probe = new Image();
+      probe.onload = function () { pictured = true; sync(); };
       probe.onerror = function () { markMissing(slot); };
       probe.src = video.poster;
     }

@@ -427,7 +427,8 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .media--contain { background-image: none; background-color: transparent; }
 .media--contain > img { object-fit: contain; }
 
-/* Shown while a media file is missing: what goes here, and the file it should be. */
+/* Shown once site.js finds a media file missing: what goes here, and the file it should be.
+   Until then the slot shows its stud grid, so that a file still on its way never looks missing. */
 .ph {
   position: absolute;
   inset: 0;
@@ -436,6 +437,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
   place-items: center;
   padding: 1rem;
 }
+.media:not(.is-missing) .ph { visibility: hidden; }
 .ph__card {
   display: grid;
   gap: 0.2rem;
@@ -449,8 +451,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .ph__title { font: 700 1.15rem / 1.2 var(--font-display); }
 .ph__file { font: 500 0.8rem / 1.4 var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; }
 .ph__spec { font-size: 0.85rem; line-height: 1.4; color: var(--ink-2); }
-/* A transparent image would let its placeholder show through, so it appears only once the file is known to be missing. */
-.media--contain:not(.is-missing) .ph { visibility: hidden; }
+/* A contained image has no stud grid behind it, so its placeholder brings its own. */
 .media--contain .ph { background-color: var(--tint); background-image: radial-gradient(circle, var(--stud) 0 3.4px, transparent 4px); background-size: 22px 22px; border-radius: var(--radius-media); }
 
 .media__toggle,
@@ -478,6 +479,28 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .media.is-playing .media__toggle .i-pause { display: block; }
 .media.is-missing .media__toggle,
 .media.is-missing .media__sound { display: none; }
+
+/* While a slot waits for its picture, or for the data to play its video on (site.js), a spinner
+   turns in the middle. It fades in only after a moment, so that a quick load never flashes it. */
+.media.is-loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 3px solid rgb(255 255 255 / 0.3);
+  border-top-color: var(--on-scrim);
+  border-radius: 50%;
+  background: var(--scrim);
+  box-shadow: 0 0 0 11px var(--scrim);
+  pointer-events: none;
+  animation: media-wait 0.3s ease 0.4s both, media-spin 0.9s linear infinite;
+}
+@keyframes media-wait { from { opacity: 0; } }
+@keyframes media-spin { to { transform: rotate(1turn); } }
 
 .clip { display: grid; gap: 0.75rem; min-width: 0; }
 .clip figcaption { color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; }
@@ -729,7 +752,8 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .model > img { transition: opacity 0.6s ease; }
 .model.is-3d > canvas { opacity: 1; }
 .model.is-3d > img { opacity: 0; }
-.model.is-3d .ph { visibility: hidden; }
+.model.is-3d .ph,
+.model.is-3d::after { visibility: hidden; }
 .model.is-3d .media__toggle { display: grid; }
 .model.is-dragging > canvas { cursor: grabbing; }
 .model > canvas:focus-visible { outline-offset: -3px; border-radius: var(--radius-media); }
@@ -999,4 +1023,5 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .media.is-loading::after { animation-duration: 0.3s, 2.4s; }  /* still a sign of loading, but slow */
 }
