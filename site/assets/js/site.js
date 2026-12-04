@@ -92,6 +92,18 @@
     if (!motionAllowed()) return;
 
     if ("IntersectionObserver" in window) {
+      // A video that waits to be seen starts loading as it comes near, like the 3D model, so that
+      // it is ready to play once it is in view. 400 px stays short of the next video down, which
+      // would take bandwidth from this one.
+      if (video.preload === "none") {
+        var near = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+          near.disconnect();
+          video.preload = "auto";
+        }, { rootMargin: "400px 0px" });
+        near.observe(slot);
+      }
+
       new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) { if (!pausedByUser) play(); }

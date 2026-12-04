@@ -105,7 +105,7 @@ To go live:
 
 On GitHub's free plan, Pages serves only public repositories, which is why this one is public. For a custom domain later, add `site/CNAME` and set the domain under Settings → Pages.
 
-GitHub Pages has a soft limit of 100 GB of traffic a month. Every visitor loads the hero video, so keep it within its 3 MB. The other videos load only when they scroll into view, and not at all for visitors who save data or reduce motion. The 3D model also loads only when it comes into view, and not for visitors who save data; for those who reduce motion, it stays still until they turn it.
+GitHub Pages has a soft limit of 100 GB of traffic a month. Every visitor loads the hero video, so keep it within its 3 MB. The other videos load only as they come near the screen, and not at all for visitors who save data or reduce motion. The 3D model also loads only when it comes into view, and not for visitors who save data; for those who reduce motion, it stays still until they turn it.
 
 ## Rules for the content
 
