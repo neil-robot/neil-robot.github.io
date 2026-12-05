@@ -1,25 +1,26 @@
 # Waitlist emails
 
-Plain text, from a person, about once a month. The script adds the footer (why the person gets the email, and the unsubscribe link) to every email.
+Plain text, from a person ("Michael from Neil Robot"), about once a month. The script ends every update with a footer: why the person gets it, and the unsubscribe link. The welcome has one line with the link instead.
 
 Before sending one, check it against the private plan's list of what can't be public yet.
 
 ## Welcome (sent by the script)
 
-Code.gs writes it (`welcomeBody_`); edit it there.
+Code.gs writes it (`welcomeBody_`); edit it there. The first version came from "Neil Robot", spoke of pricing and free code, and ended with a newsletter footer, and Gmail put it under Promotions. This one reads as a note from a person, and asks a question, because people who reply see the later emails more often under Primary.
 
-> **Subject:** You're on the Neil course waitlist
+> **From:** Michael from Neil Robot
+> **Subject:** Thanks for joining the Neil course waitlist
 >
-> Hello,
+> Hi,
 >
-> Thanks for joining the waitlist for the Neil course. We'll write about once a month: when the pilot opens, the syllabus, and pricing once it's set.
+> Thanks for signing up. I'll write when the pilot of the Neil course opens and when the syllabus is ready, about once a month at most.
 >
-> If you'd like to tell us what you teach, reply to this email. It helps us build the right course.
+> One question, if you have a minute: what do you teach, and to whom? Just reply to this email. Your answer helps shape the course.
 >
-> In the meantime, the robot, the code and the data are free:
-> https://neil-robot.github.io
+> Michael Navat
+> Neil Robot, https://neil-robot.github.io
 >
-> The Neil Robot team
+> Didn't sign up, or changed your mind? This link takes you off the list: https://neil-robot.github.io/unsubscribe.html#…
 
 ## First update: after the launch (TBC: send in the week of 2027-01-18)
 

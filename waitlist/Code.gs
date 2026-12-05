@@ -20,11 +20,12 @@
 const SETTINGS = {
   // The site. The emails link to it, and to its unsubscribe page, unsubscribe.html.
   siteUrl: 'https://neil-robot.github.io',
-  fromName: 'Neil Robot',
+  // The sender's name: a person's, so that the emails read as notes from a person.
+  fromName: 'Michael from Neil Robot',
   // Replies go here. Empty: replies go to the Google account that runs this script.
   replyTo: '',
-  // How the emails are signed.
-  signature: 'The Neil Robot team',
+  // How the welcome email is signed, above the site's name and address.
+  signature: 'Michael Navat',
   sendWelcome: true,
   // Abuse limits. Consumer Google accounts can send about 100 emails a day from a script.
   maxSignupsPerHour: 60,
@@ -179,7 +180,8 @@ function sendUpdate() {
     if (row[c.status] === 'unsubscribed' || row[c.consent] !== 'yes') continue;
     if (String(row[c.last_update]) === id) continue;
     if (MailApp.getRemainingDailyQuota() < 1) { waiting++; continue; }
-    send_(row[c.email], subject, body.replace(/\{name\}/g, String(row[c.name] || 'there')), row[c.token]);
+    send_(row[c.email], subject,
+      body.replace(/\{name\}/g, String(row[c.name] || 'there')) + '\n' + updateFooter_(row[c.token]));
     sheet.getRange(i + 1, c.last_update + 1).setValue(id);
     sheet.getRange(i + 1, c.last_contact + 1).setValue(new Date());
     sent++;
@@ -189,12 +191,18 @@ function sendUpdate() {
   console.log('Sent ' + sent + '. ' + (waiting ? waiting + ' left for tomorrow: the daily quota ran out.' : 'Everyone has it.'));
 }
 
-/** Sends the welcome email to this account's own address, to check how it reads. */
+/**
+ * Sends the welcome email, to check how it reads: to the address in the script property
+ * testEmail (Project Settings → Script properties), or else to this account's own address.
+ * Gmail picks the tab, Primary or Promotions, for each recipient, so to see what a
+ * subscriber sees, set testEmail to another Gmail address you read.
+ */
 function testWelcome() {
   ownerOnly_();
-  const me = Session.getActiveUser().getEmail();
-  send_(me, welcomeSubject_(), welcomeBody_(), 'test-token');
-  console.log('Sent a test welcome email to ' + me);
+  const to = PropertiesService.getScriptProperties().getProperty('testEmail')
+    || Session.getActiveUser().getEmail();
+  send_(to, welcomeSubject_(), welcomeBody_('test-token'));
+  console.log('Sent a test welcome email to ' + to);
 }
 
 // -------------------------------------------------------------- helpers
@@ -236,7 +244,7 @@ function join_(entry) {
   row[c.token] = Utilities.getUuid();
   let emailed = false;
   if (SETTINGS.sendWelcome && welcomeAllowed_()) {
-    send_(entry.email, welcomeSubject_(), welcomeBody_(), row[c.token]);
+    send_(entry.email, welcomeSubject_(), welcomeBody_(row[c.token]));
     row[c.welcome_sent_at] = now;
     row[c.last_contact] = now;
     emailed = true;
@@ -286,34 +294,46 @@ function findRow_(rows, c, email) {
 }
 
 function welcomeSubject_() {
-  return "You're on the Neil course waitlist";
+  return 'Thanks for joining the Neil course waitlist';
 }
 
 // Sent right after the first step, before any answers, so it can't use the person's name.
-function welcomeBody_() {
+// A note from a person: no sales words and no newsletter footer, since Gmail put the first
+// version, which had both, under Promotions. Its one line about unsubscribing keeps the link
+// every email carries. It asks a question, because replies help the later emails reach Primary.
+function welcomeBody_(token) {
   return [
-    'Hello,',
+    'Hi,',
     '',
-    "Thanks for joining the waitlist for the Neil course. We'll write about once a month: when the pilot opens, the syllabus, and pricing once it's set.",
+    "Thanks for signing up. I'll write when the pilot of the Neil course opens and when the syllabus is ready, about once a month at most.",
     '',
-    "If you'd like to tell us what you teach, reply to this email. It helps us build the right course.",
-    '',
-    'In the meantime, the robot, the code and the data are free:',
-    SETTINGS.siteUrl,
+    'One question, if you have a minute: what do you teach, and to whom? Just reply to this email. Your answer helps shape the course.',
     '',
     SETTINGS.signature,
+    'Neil Robot, ' + SETTINGS.siteUrl,
+    '',
+    "Didn't sign up, or changed your mind? This link takes you off the list: " + unsubscribeUrl_(token),
   ].join('\n');
 }
 
-function send_(to, subject, body, token) {
-  const footer = [
+// The link that unsubscribes the person with this token. The token goes after the #, so it
+// never reaches the site's server or its visit counts.
+function unsubscribeUrl_(token) {
+  return SETTINGS.siteUrl + '/unsubscribe.html#' + encodeURIComponent(token);
+}
+
+// The end of each update: why the person gets it, and the unsubscribe link.
+function updateFooter_(token) {
+  return [
     '',
     '--',
     "You're getting this because you joined the educators' waitlist on " + SETTINGS.siteUrl + '.',
-    // The token goes after the #, so it never reaches the site's server or its visit counts.
-    'Unsubscribe: ' + SETTINGS.siteUrl + '/unsubscribe.html#' + encodeURIComponent(token),
+    'Unsubscribe: ' + unsubscribeUrl_(token),
   ].join('\n');
-  const options = { to: to, subject: subject, body: body + '\n' + footer, name: SETTINGS.fromName };
+}
+
+function send_(to, subject, body) {
+  const options = { to: to, subject: subject, body: body, name: SETTINGS.fromName };
   if (SETTINGS.replyTo) options.replyTo = SETTINGS.replyTo;
   MailApp.sendEmail(options);
 }

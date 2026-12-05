@@ -21,7 +21,7 @@ It takes about 15 minutes.
 4. Pick `setup` in the function list and click **Run**. Approve the permissions: the script needs this spreadsheet, and sending email as you. Google warns that it hasn't verified the app: it is your own script, so click **Advanced → Go to Neil waitlist (unsafe)**, choose the project account, and allow. Two sheets appear: `Waitlist` and `Updates`.
 5. **Deploy → New deployment**, type **Web app**. Execute as: **Me**. Who has access: **Anyone**. Click Deploy and copy the web app URL, which ends in `/exec`.
 6. In the site, set `waitlistEndpoint` in `site/assets/js/config.js` to that URL, and the contact address as its two halves, `contactUser` and `contactDomain` (the site's [README](../README.md), "Before the launch", says why).
-7. **Test it.** Run `testWelcome` to get the welcome email yourself. Then serve the site (`python3 -m http.server -d site 8000`), sign up with your own address at http://localhost:8000, and check three things: the new row, the welcome email, and its unsubscribe link. Before the launch, the link's page isn't live yet, so open it on your server instead: `http://localhost:8000/unsubscribe.html`, then the `#` and the token from the link. Then delete the test row.
+7. **Test it.** Run `testWelcome` to get the welcome email. It goes to the address in the script property `testEmail` (**Project Settings → Script properties**), or else to the project account itself. Gmail picks the tab, Primary or Promotions, for each recipient, and learns from what that person does: after you move an email from the project account to Primary, its later emails tend to land there too. To see the tab a new subscriber sees, send it to a Gmail inbox that has never had mail from the project account. Then serve the site (`python3 -m http.server -d site 8000`), sign up with your own address at http://localhost:8000, and check three things: the new row, the welcome email, and its unsubscribe link. Before the launch, the link's page isn't live yet, so open it on your server instead: `http://localhost:8000/unsubscribe.html`, then the `#` and the token from the link. Then delete the test row.
 
 "Anyone" lets people sign up without logging in. The script runs as you, but a visitor can only reach what it offers: storing a sign-up, and unsubscribing with a token from an email. `setup`, `sendUpdate` and `testWelcome` refuse to run for anyone but the sheet's owner, in the editor.
 
@@ -53,7 +53,7 @@ A sheet made before the form had two steps also has a `country` column. The form
 ## Before the first email
 
 - The consent box on the form is required and unticked. The sheet keeps its wording and the time of sign-up.
-- Every email has the unsubscribe link and says why the person gets it.
+- Every email has the unsubscribe link and says why the person gets it: the welcome thanks them for signing up, and each update ends with a line saying so.
 - Check each email against the private plan's list of what can't be public yet. `scripts/check_site.py` checks the site, not the emails.
 - Check the rules for marketing email where your recipients live. Israel's anti-spam law (section 30A of the Communications Law) sets requirements for advertising messages, including how they are labeled. The US CAN-SPAM Act asks for a postal address in commercial email. The GDPR applies to people in the EU.
 - Keep the data only as long as the privacy notice says.
