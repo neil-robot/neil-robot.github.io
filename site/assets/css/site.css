@@ -653,13 +653,14 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 @media (min-width: 920px) {
   .build {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-areas: "video render" "parts wiring";
+    grid-template-areas: "video render" "parts wiring" "buy buy";
     align-items: start;
   }
   .build__video { grid-area: video; }
   .build__parts { grid-area: parts; }
   .build__wiring { grid-area: wiring; }
   .build__render { grid-area: render; }
+  .build__buy { grid-area: buy; }
 }
 
 .callout {
@@ -692,6 +693,15 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
   border-top: 1px solid var(--rule);
 }
 .bom__cost + .small { margin-top: 0.5rem; }
+.build__parts .small + .small { margin-top: 0.5rem; }
+
+/* Where to buy the step-by-step instructions: the text, then the button, side by side when there's room. */
+.build__buy { display: grid; gap: 1.25rem; align-items: center; }
+.build__buy h3 { margin-bottom: 0.5rem; }
+.build__buy .small { margin-top: 0.6rem; }
+@media (min-width: 680px) {
+  .build__buy { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; }
+}
 
 .build__wiring { display: grid; align-content: start; gap: 1rem; }
 .ports {

@@ -22,7 +22,7 @@ A media file that isn't there yet shows as a placeholder naming the file it need
 | `scripts/ldraw_to_glb.py`, `scripts/glb_to_shell.py` | Turn the Studio model into the 3D model on the page |
 | `.github/workflows/pages.yml` | Checks the site, and publishes `site/` to GitHub Pages once it is finished |
 
-The build's source files, the Studio model and the step-by-step instructions, are sold on Rebrickable, so they are not in this repository and the site never serves them.
+The build's source files, the Studio model and the step-by-step instructions, are sold on [Gumroad](https://navat.gumroad.com/l/build-neil), so they are not in this repository and the site never serves them. The LEGO® parts list is free: `site/parts/`.
 
 ## The media
 
@@ -90,7 +90,7 @@ The shell takes about a minute. `check_site.py` fails if `site/` holds a model f
 3. **The waitlist.** Set it up as [waitlist/README.md](waitlist/README.md) says, then fill in `waitlistEndpoint` in `site/assets/js/config.js`, and the contact address as its two halves, `contactUser` and `contactDomain`. `contact.js` joins them in the page, so the address is whole in none of the site's files, where bots collect addresses, and `check_site.py` fails if a file of `site/` holds it whole. Without JavaScript, the privacy notice spells it out.
 4. **Analytics.** Sign up for [Umami Cloud](https://cloud.umami.is) with the project's Google account, on the free Hobby plan, and choose the EU region: the privacy notice's "Counting visits" section says the counts stay in the EU for six months, so change it if the region or the plan differs. Add the website `neil-robot.github.io`, and put its website ID in `umamiWebsiteId` in `config.js`. Umami counts the visits and the waitlist sign-ups by the site they came from. Give each launch post its own tag, such as `https://neil-robot.github.io/?utm_source=hn`, and Umami also counts by tag; the waitlist sheet's `page` column keeps the tag of each sign-up.
 5. **Review.** A teacher and someone new to robotics read the preview.
-6. **No build files.** The Studio model and the instructions are sold on Rebrickable, so they never go into this repository.
+6. **No build files.** The Studio model and the instructions are sold on Gumroad, so they never go into this repository.
 7. **Check.** `python3 scripts/check_site.py --strict` passes, with `SITE_BLOCKED_TERMS` set to the value of the repository secret. It refuses while any build file is in the repository.
 
 ## Deploy
@@ -115,4 +115,4 @@ GitHub Pages has a soft limit of 100 GB of traffic a month. Every visitor loads 
 
 ## License
 
-The code is licensed under the [Apache License 2.0](LICENSE), and the content (the text, images and videos) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neil's design, its 3D model and the build files sold on Rebrickable are all rights reserved. [LICENSES.md](LICENSES.md) says which files are which.
+The code is licensed under the [Apache License 2.0](LICENSE), and the content (the text, images and videos) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neil's design, its 3D model and the build files sold on Gumroad are all rights reserved. [LICENSES.md](LICENSES.md) says which files are which.

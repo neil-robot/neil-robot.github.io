@@ -14,7 +14,7 @@ Rule breaks always fail:
     .lxf, .lxfml), step-by-step instructions exported from BrickLink Studio (a PDF whose creator
     is sharpPDF), or a 3D model (.glb, .gltf) with more than one node or with names, rather than
     the shell that scripts/glb_to_shell.py makes. The model and the instructions are sold on
-    Rebrickable, so no free copy may exist;
+    Gumroad, so no free copy may exist;
   - the contact address written whole in a file of site/, where bots collect addresses.
     config.js keeps it in two halves (contactUser, contactDomain) that contact.js joins.
 Unfinished, fails with --strict:
@@ -140,7 +140,7 @@ def gives_build_away(path: Path) -> str | None:
 
 
 def build_file(path: Path) -> str | None:
-    """What makes a file one of the build files sold on Rebrickable, or None if it isn't one."""
+    """What makes a file one of the build files sold on Gumroad, or None if it isn't one."""
     suffix = path.suffix.lower()
     if suffix in MODEL_SOURCES:
         return "a model source file"
@@ -174,7 +174,7 @@ def check(today: dt.date) -> Report:
     for path in tracked_outside_site():
         what = build_file(path)
         if what:
-            report.add("unfinished", rel(path), f"{what}, sold on Rebrickable. A public repository can't hold it, "
+            report.add("unfinished", rel(path), f"{what}, sold on Gumroad. A public repository can't hold it, "
                        "so the site goes live from a fresh repository without hardware/ (README, 'Before the launch')")
 
     for path in sorted(SITE.rglob("*")):
@@ -183,7 +183,7 @@ def check(today: dt.date) -> Report:
         what = build_file(path) if path.is_file() else None
         if what:
             report.add("error", rel(path), f"{what}, which gives the build away: the model and the instructions "
-                       "are sold on Rebrickable. Keep them in hardware/; the page serves only the shell from "
+                       "are sold on Gumroad. Keep them in hardware/; the page serves only the shell from "
                        "scripts/glb_to_shell.py")
         if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
             continue
